@@ -2,7 +2,6 @@
 
 <p align="center">
   <strong>Catch a Steam build change before the next game night.</strong><br>
-  <a href="https://vishwa-r-31.github.io/Astra/"><strong>Live demo ↗</strong></a> ·
   <a href="#pick-your-feed">Pick your feed</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#command-guide">Commands</a> ·
@@ -14,48 +13,13 @@ Astra watches the public branch of Steam games and posts build changes to a Disc
 
 ## Pick your feed
 
-**[Try the interactive demo ↗](https://vishwa-r-31.github.io/Astra/)**
+Choose a mode with `/track mode`. Use `/track add` to follow a game by name or Steam App ID.
 
-Switch between All, Popular and Selected. In Popular mode, drag the player threshold to see which alerts reach Discord. The demo uses sample data and needs no sign-in.
-
-You can also expand a mode below to compare the same three builds here on GitHub.
-
-<details>
-<summary><strong>01　All games</strong>　·　Show all three alerts</summary>
-
-Use a dedicated high-volume channel for every public build change Astra detects.
-
-| Game | Why it appears |
+| Mode | Which updates reach your channel |
 | --- | --- |
-| Deep Rock Galactic | Tracked by your server |
-| Orbit Rally | Public build changed |
-| Star Orchard | Public build changed |
-
-Choose **All games** in `/track mode`. Newly configured servers start here.
-
-</details>
-
-<details>
-<summary><strong>02　Popular games</strong>　·　Show two alerts</summary>
-
-Set `POPULAR_MIN_PLAYERS=5000` and choose **Popular games** in `/track mode`.
-
-| Game | Result |
-| --- | --- |
-| Deep Rock Galactic · 900 online | Sent because your server tracks it |
-| Orbit Rally · 7,600 online | Sent because it clears the threshold |
-| Star Orchard · 1,200 online | Deferred for another check |
-
-These sample counts assume the last two games are outside the watchlist and recent popularity catalogue. Both lists can qualify a game even below the threshold.
-
-</details>
-
-<details>
-<summary><strong>03　Selected games</strong>　·　Show one alert</summary>
-
-Choose **Selected games** in `/track mode`, then run `/track add game:548430`. With only Deep Rock Galactic on your list, only its updates appear. Use `/track list` to review your picks.
-
-</details>
+| **All games** | Every public build change Astra detects. This is the default for new servers. |
+| **Popular games** | Tracked games, watchlist games, recent catalogue entries and games that meet your player threshold. |
+| **Selected games** | Only the games on your server’s `/track list`. |
 
 **Changing modes clears that server’s pending and deferred alerts.** Messages already posted stay in Discord. Other servers keep their own queues.
 
