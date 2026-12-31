@@ -2,6 +2,7 @@
 
 <p align="center">
   <strong>Catch a Steam build change before the next game night.</strong><br>
+  <a href="https://vishwa-r-31.github.io/Astra/"><strong>Live demo ↗</strong></a> ·
   <a href="#pick-your-feed">Pick your feed</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#command-guide">Commands</a> ·
@@ -13,9 +14,11 @@ Astra watches the public branch of Steam games and posts build changes to a Disc
 
 ## Pick your feed
 
-**Try it locally** · Open [docs/demo.html](docs/demo.html) in a browser after cloning the repo. Switch modes and drag the player threshold to see which alerts survive. The demo uses sample data and works offline without a token.
+**[Try the interactive demo ↗](https://vishwa-r-31.github.io/Astra/)**
 
-Or expand a mode below to see the same three builds through different filters.
+Switch between All, Popular and Selected. In Popular mode, drag the player threshold to see which alerts reach Discord. The demo uses sample data and needs no sign-in.
+
+You can also expand a mode below to compare the same three builds here on GitHub.
 
 <details>
 <summary><strong>01　All games</strong>　·　Show all three alerts</summary>
