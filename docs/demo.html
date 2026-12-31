@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra • Preview tracking modes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fafaff;background:radial-gradient(ellipse at 75% 0,#262053,transparent 65%),#0b0c1b;min-height:100vh;font:16px/1.55 system-ui,sans-serif}main{margin:auto;max-width:840px;padding:6vh 5vw}h1{font-size:clamp(32px,5vw,46px);letter-spacing:-.05em;margin:10px 0}h2{font-size:19px;margin:0}p{color:#c6c6df;margin:4px 0 16px}small{color:#85f2d9;letter-spacing:.16em;font-weight:700}nav{display:flex;gap:6px;margin:26px 0 14px;background:#121127;border:1px solid #34315b;padding:5px;border-radius:14px}button{font:inherit;flex:1;cursor:pointer;border:0;border-radius:9px;padding:10px 4px;color:#d7d4fc;background:transparent}button:hover{background:#332e60}button[aria-pressed=true]{background:#6958d9;color:white}article{background:#191931;border:1px solid #34335b;border-left:4px solid #8975ff;margin:14px 0;padding:18px;border-radius:12px}code{background:#2c2a4a;padding:6px 10px;border-radius:6px;color:#e4deff}b{color:#85f2d9}label{display:block;padding:6px 0}input{accent-color:#8c7bff}footer{margin-top:30px;font-size:14px;color:#b1accf}
+</style>
+<main>
+<small>✦ ASTRA &nbsp; / &nbsp; OFFLINE DEMO</small>
+<h1>Choose what lands in #patches</h1>
+<p>Three sample builds just changed. Deep Rock Galactic is on your server’s list. The other two games depend on your filter.</p>
+<nav aria-label="Tracking mode"><button>All</button><button>Popular</button><button>Selected</button></nav>
+<div id="details"></div>
+<label id="slider">Player threshold &nbsp; <b id="number"></b><br><input type="range" min="100" max="10000" step="100" value="5000" style="width:100%"></label>
+<div aria-live="polite" id="feed"></div>
+<footer>Illustrative data only. This demo runs locally, has no Steam or Discord connection, and never changes your bot.</footer>
+</main>
+<script>
+const games=[
+ ['Deep Rock Galactic', '27284020','27284476',900,true],
+ ['Orbit Rally','32108012','32108371',7600,false],
+ ['Star Orchard','16193715','16194139',1200,false]
+];
+const buttons=[...document.querySelectorAll('button')], range=document.querySelector('input');
+let mode=1;
+function show(){
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)));
+ document.getElementById('slider').hidden=mode!==1;
+ document.getElementById('slider').style.display=mode===1?'block':'none';
+ document.getElementById('details').textContent=['Show every detected public build change.','Tracked games always pass. The two other examples are outside the catalogue and watchlist, so their player counts decide.','Show only the games your server tracks.'][mode];
+ document.getElementById('number').textContent=Number(range.value).toLocaleString('en-US');
+ const visible=games.filter(g=>mode===0||g[4]||(mode===1&&g[3]>=Number(range.value)));
+ document.getElementById('feed').innerHTML='<p>'+visible.length+' of 3 alerts</p>'+visible.map(([title,old,next,n,tracked])=>
+ '<article><h2>'+title+'</h2><p>'+(tracked?'Tracked by your server':n.toLocaleString('en-US')+' players online')+'</p><code>'+old+' → <b>'+next+'</b></code></article>').join('');
+}
+buttons.forEach((b,i)=>b.onclick=()=>{mode=i;show()});
+range.oninput=show;
+show();
+</script>
+</html>
