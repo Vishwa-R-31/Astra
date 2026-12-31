@@ -4,7 +4,6 @@
   <strong>Catch a Steam build change before the next game night.</strong><br>
   <a href="#pick-your-feed">Pick your feed</a> ·
   <a href="#quick-start">Quick start</a> ·
-  <a href="#wispbyte">Wispbyte</a> ·
   <a href="#command-guide">Commands</a> ·
   <a href="#under-the-hood">How it works</a>
 </p>
@@ -58,7 +57,7 @@ Choose **Selected games** in `/track mode`, then run `/track add game:548430`. W
 
 ## Quick start
 
-Use Node.js **22.13+** and a dedicated [Discord application](https://discord.com/developers/applications). Astra replaces the application's global command list on startup. Invite the bot with `bot` and `applications.commands` and grant **View Channel**, **Send Messages** and **Embed Links** in the target channel.
+Use a [compatible Node.js release](package.json) and a dedicated [Discord application](https://discord.com/developers/applications). Astra replaces the application's global command list on startup. Invite the bot with `bot` and `applications.commands` and grant **View Channel**, **Send Messages** and **Embed Links** in the target channel.
 
 ```sh
 git clone https://github.com/Vishwa-R-31/Astra.git
@@ -70,10 +69,6 @@ npm ci
 2. Run `npm start` or open this folder in VS Code and press **F5**.
 3. In Discord, choose **Selected games** with `/track mode` for a quiet first run. Run `/setchannel` and choose your destination.
 4. Run `/test` before setting a role. A sample build card should appear. Add a game with `/track add` and check `/status`.
-
-### Wispbyte
-
-Extract the **contents** of the project folder directly into `/home/container`. Check that `index.js` and `package.json` are at the root. Set `JS_FILE=index.js`, leave extra npm packages empty if startup runs `npm install`, and create your private `.env` on the host. Run one instance and keep the database on persistent storage.
 
 <details>
 <summary><strong>Configuration</strong>　·　Defaults and optional overrides</summary>

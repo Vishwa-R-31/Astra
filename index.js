@@ -58,12 +58,12 @@ db.exec(`
   );
 `);
 
-// Migration from v1: existing servers keep getting alerts; the default is now popular games (column name kept for compatibility).
+// Preserve alert settings for databases created before tracking modes were added.
 if (!db.prepare('PRAGMA table_info(config)').all().some((c) => c.name === 'all_games')) {
   db.exec('ALTER TABLE config ADD COLUMN all_games INTEGER NOT NULL DEFAULT 1');
 }
 
-// Preserve v2 settings: 1 = popular, 0 = selected, 2 = all.
+// Stored tracking modes: 1 = popular, 0 = selected, 2 = all.
 for (const [column, type] of [['nonce','TEXT'], ['retry_at','INTEGER NOT NULL DEFAULT 0'], ['attempts','INTEGER NOT NULL DEFAULT 0'], ['queued_at','INTEGER NOT NULL DEFAULT 0']]) {
   if (!db.prepare('PRAGMA table_info(outbox)').all().some(c => c.name === column)) db.exec(`ALTER TABLE outbox ADD COLUMN ${column} ${type}`);
 }
@@ -222,7 +222,7 @@ async function playerCount(appid) {
   if (hit && Date.now() - hit.at < PLAYER_CACHE_MS) return hit.n;
   const res = await fetch(`https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=${appid}`, {
     signal: AbortSignal.timeout(8000),
-    headers: { 'user-agent': 'AstraSteamTracker/3.6.2' },
+    headers: { 'user-agent': 'AstraSteamTracker' },
   });
   let n = 0;
   if (res.ok) {
@@ -438,7 +438,7 @@ setInterval(()=>{
 /* ------------------------------------------------------------------ */
 
 async function fetchJson(url) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(2500), headers: { 'user-agent': 'AstraSteamTracker/3.6.2' } });
+  const res = await fetch(url, { signal: AbortSignal.timeout(2500), headers: { 'user-agent': 'AstraSteamTracker' } });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }
@@ -470,7 +470,7 @@ async function resolveGame(input) {
 const bannerCache = new Map();
 async function imageExists(url) {
   try {
-    const res = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(4000), headers: { 'user-agent': 'AstraSteamTracker/3.6.2' } });
+    const res = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(4000), headers: { 'user-agent': 'AstraSteamTracker' } });
     return res.ok && (res.headers.get('content-type') || '').startsWith('image');
   } catch {
     return false;
@@ -879,7 +879,7 @@ async function deliver() {
 discord.on(Events.GuildDelete, guild => { if (guild.available === false) return; tx(() => { for (const table of ['config','tracked','outbox','popularity_jobs']) db.prepare(`DELETE FROM ${table} WHERE guild=?`).run(guild.id); }); });
 discord.on(Events.Error, (err) => console.error('Discord:', err.message));
 discord.once(Events.ClientReady, async () => {
-  console.log(`Discord: ${discord.user.tag}; Astra 3.6.2; popularity threshold=${POPULAR_MIN_PLAYERS}; watchlist=${WATCH_IDS.size}`);
+  console.log(`Discord: ${discord.user.tag}; Astra; popularity threshold=${POPULAR_MIN_PLAYERS}; watchlist=${WATCH_IDS.size}`);
   updatePresence();
   try {
     await discord.application.commands.set(commands);

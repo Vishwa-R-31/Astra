@@ -1,6 +1,5 @@
 {
   "name": "astra-steam-tracker",
-  "version": "3.6.2",
   "private": true,
   "scripts": {
     "start": "node index.js"
