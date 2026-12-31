@@ -2,26 +2,14 @@
 
 <p align="center">
   <strong>Catch a Steam build change before the next game night.</strong><br>
-  <a href="#discord-preview">Discord preview</a> ·
   <a href="#pick-your-feed">Pick your feed</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#command-guide">Commands</a> ·
-  <a href="#under-the-hood">How it works</a>
+  <a href="#under-the-hood">How it works</a> ·
+  <a href="#output">Output</a>
 </p>
 
 Astra watches the public branch of Steam games and posts build changes to a Discord channel. Each alert links to the game and its SteamDB patch page. You can see which build replaced the old one, when it changed, and who needs a heads-up.
-
-## Discord preview
-
-<p align="center">
-  <a href="docs/discord-preview.webp">
-    <img src="docs/discord-preview.webp" width="650" alt="Discord alert from Astera for Resident Evil Requiem showing public build 23634047 changing to 27285300, a View Patch button, and the game banner">
-  </a>
-</p>
-
-<p align="center">
-  <strong>Resident Evil Requiem</strong> · <code>23634047 → 27285300</code> · <a href="https://steamdb.info/patchnotes/27285300/">View patch on SteamDB ↗</a>
-</p>
 
 ## Pick your feed
 
@@ -141,6 +129,10 @@ flowchart TD
 A public build change can happen without written patch notes. Scan time and delivery depend on Steam availability and queue size.
 
 </details>
+
+## Output
+
+[![Discord patch alert for Resident Evil Requiem showing the public build change from 23634047 to 27285300 and the View Patch button](docs/output.svg)](https://steamdb.info/patchnotes/27285300/)
 
 ---
 
